@@ -6,8 +6,9 @@ import Foundation
 public struct DesktopState {
     public enum Format: String, Codable { case legacySnapshots = "account-snapshots-v1", sharedGlobals = "shared-globals-v1" }
     public static let ownerKey = "electron-renderer-content-owner"
-    public static let requiredSharedKeys = ["local-projects", "thread-project-assignments", "projectless-thread-ids"]
-    public static let sharedKeys = ["local-projects", "thread-project-assignments", "projectless-thread-ids",
+    static let projectlessThreadIDsKey = "projectless-thread-ids"
+    public static let requiredSharedKeys = ["local-projects", "thread-project-assignments", projectlessThreadIDsKey]
+    public static let sharedKeys = requiredSharedKeys + [
         "project-order", "project-appearances", "sidebar-project-thread-orders", "thread-project-membership-host-ids",
         "app-server-project-id-by-legacy-project-id-by-host"]
     public static let hintKeys = ["thread-workspace-root-hints", "thread-projectless-output-directories"]
@@ -48,7 +49,7 @@ public struct DesktopState {
               Self.requiredSharedKeys.allSatisfy({ root[$0] != nil && !(root[$0] is NSNull) }),
               let projects = root["local-projects"] as? [String: [String: Any]],
               let assignments = root["thread-project-assignments"] as? [String: Any],
-              let loose = root["projectless-thread-ids"] as? [String] else {
+              let loose = root[Self.projectlessThreadIDsKey] as? [String] else {
             throw AccountError.message("公共项目或聊天清单缺失／格式未知；未将缺失信息当作删除。")
         }
         guard projects.allSatisfy({ id, item in
@@ -91,7 +92,7 @@ public struct DesktopState {
         }
         let memberships = root["thread-project-membership-host-ids"] as? [String: String] ?? [:]
         func local(_ thread: String) -> Bool { memberships[thread].map { ProjectView.isLocalHost($0, home: home) } ?? true }
-        var threads = Set((root["projectless-thread-ids"] as! [String]).filter(local))
+        var threads = Set((root[Self.projectlessThreadIDsKey] as! [String]).filter(local))
         for (thread, assignment) in root["thread-project-assignments"] as! [String: Any] where local(thread) {
             if try Self.localProjectID(assignment) != nil { threads.insert(thread) }
         }

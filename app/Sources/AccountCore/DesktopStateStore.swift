@@ -100,6 +100,11 @@ public struct DesktopStateStore {
         }
         guard result == SQLITE_DONE, root[DesktopState.ownerKey] != nil,
               try DesktopState(root).format == .sharedGlobals else { throw invalid }
+        // Codex's SQLite-backed membership reader defaults a missing projectless list to [].
+        // Apply that default only to the in-memory snapshot of this schema.
+        if root[DesktopState.projectlessThreadIDsKey] == nil {
+            root[DesktopState.projectlessThreadIDsKey] = [String]()
+        }
         return try JSONSerialization.data(withJSONObject: root, options: [.sortedKeys])
     }
 }

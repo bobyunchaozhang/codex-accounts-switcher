@@ -56,6 +56,39 @@ final class DesktopStateStoreTests: XCTestCase {
         }
     }
 
+    func testSQLiteDefaultsOnlyMissingProjectlessListWithoutWritingCatalog() throws {
+        let fixtures = AccountCoreTests()
+        let a = try fixtures.credential(), b = try fixtures.credential("bob")
+        let aKey = try XCTUnwrap(ProjectView.rendererKey(a))
+        try fixtures.temp { home in
+            let store = DesktopStateStore(home: home)
+            let sqlite = home.appendingPathComponent(".codex-global-state.sqlite")
+            let checkpoint = home.appendingPathComponent("checkpoint.json")
+            try runSQL("""
+                PRAGMA user_version = 1;
+                CREATE TABLE settings (scope TEXT NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL,
+                                       PRIMARY KEY (scope, key)) WITHOUT ROWID;
+                INSERT INTO settings VALUES
+                  ('global', 'electron-renderer-content-owner', '"\(aKey)"'),
+                  ('global', 'local-projects', '{"p1":{"name":"Example","rootPaths":["/tmp/example"]}}'),
+                  ('global', 'thread-project-assignments', '{"chat":"p1"}');
+                """, at: sqlite)
+            let databaseBefore = try Data(contentsOf: sqlite)
+            let snapshot = try store.read()
+            let state = try DesktopState(snapshot.data)
+            XCTAssertEqual(state.root["projectless-thread-ids"] as? [String], [])
+            XCTAssertEqual(state.root["thread-project-assignments"] as? [String: String], ["chat": "p1"])
+            try SharedContinuity.activated(a, checkpoint: checkpoint, state: snapshot.data)
+            XCTAssertNil(try store.proposedSwitch(snapshot, source: a, target: b, checkpoint: checkpoint))
+            XCTAssertEqual(try Data(contentsOf: sqlite), databaseBefore)
+
+            try runSQL("INSERT INTO settings VALUES ('global', 'projectless-thread-ids', 'null');", at: sqlite)
+            XCTAssertThrowsError(try store.proposedSwitch(store.read(), source: a, target: b, checkpoint: checkpoint))
+            try runSQL("DELETE FROM settings WHERE key IN ('projectless-thread-ids', 'thread-project-assignments');", at: sqlite)
+            XCTAssertThrowsError(try store.proposedSwitch(store.read(), source: a, target: b, checkpoint: checkpoint))
+        }
+    }
+
     func testUnknownSQLiteSchemaDoesNotFallBackToJSON() throws {
         let fixtures = AccountCoreTests()
         let a = try fixtures.credential(), b = try fixtures.credential("bob")
