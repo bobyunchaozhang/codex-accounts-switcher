@@ -12,10 +12,15 @@ extension Bundle {
     }
 }
 
-@MainActor final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
+private final class MenuPanel: NSPanel {
+    override var canBecomeKey: Bool { true }
+}
+
+@MainActor final class AppDelegate: NSObject, NSApplicationDelegate {
     private var item: NSStatusItem!
-    private var popover: NSPopover!
-    private var popoverHost: NSHostingController<Panel>!
+    private let menu = MenuPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+    private var outsideClickMonitor: Any?
+    private var menuHost: NSHostingController<AnyView>!
     private var model: MenuModel!
     private var window: NSWindow?
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -34,24 +39,74 @@ extension Bundle {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.image = AccountBoxIcon.image()
         item.button?.target = self; item.button?.action = #selector(toggle)
-        popover = NSPopover(); popover.behavior = .transient; popover.delegate = self
-        popoverHost = NSHostingController(rootView: panel)
-        popoverHost.sizingOptions = [.preferredContentSize]
-        popover.contentViewController = popoverHost
+        menu.isOpaque = false
+        menu.backgroundColor = .clear
+        menu.hasShadow = true
+        menu.hidesOnDeactivate = false
+        menu.level = .popUpMenu
+        menu.collectionBehavior = [.transient, .moveToActiveSpace, .fullScreenAuxiliary]
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        let content = Panel(model: model, dismissPanel: { [weak self] in self?.dismissMenu() })
+            .clipShape(shape)
+            .overlay(shape.strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5))
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { [weak self] size in
+                guard let self, self.menu.isVisible else { return }
+                self.positionMenu(size: size)
+            }
+        menuHost = NSHostingController(rootView: AnyView(content))
+        menuHost.sizingOptions = []
+        menu.contentViewController = menuHost
+        if let bar = item.button?.window {
+            NotificationCenter.default.addObserver(self, selector: #selector(barMoved),
+                name: NSWindow.didMoveNotification, object: bar)
+        }
+        NotificationCenter.default.addObserver(self, selector: #selector(dismissMenu),
+            name: NSApplication.didChangeScreenParametersNotification, object: nil)
     }
-    func popoverDidClose(_ notification: Notification) {
+
+    @objc private func barMoved() {
+        if menu.isVisible { positionMenu(size: menu.frame.size) }
+    }
+
+    private func positionMenu(size: CGSize) {
+        guard let button = item.button, let bar = button.window, let screen = bar.screen else { return }
+        let anchor = bar.convertToScreen(button.convert(button.bounds, to: nil))
+        let bounds = screen.frame.insetBy(dx: 6, dy: 6)
+        let x = max(bounds.minX, min(anchor.midX - size.width / 2, bounds.maxX - size.width))
+        let menuBarBottom = min(anchor.minY, bar.frame.minY, screen.frame.maxY - screen.safeAreaInsets.top)
+        let gap: CGFloat = 10
+        let y = max(bounds.minY, menuBarBottom - gap - size.height)
+        let frame = NSRect(origin: NSPoint(x: x.rounded(), y: y.rounded()), size: size)
+        if menu.frame != frame {
+            menu.setFrame(frame, display: true)
+            menu.invalidateShadow()
+        }
+    }
+
+    @objc private func dismissMenu() {
+        guard menu.isVisible, menu.attachedSheet == nil else { return }
+        menu.orderOut(nil)
+        if let outsideClickMonitor {
+            NSEvent.removeMonitor(outsideClickMonitor)
+            self.outsideClickMonitor = nil
+        }
         NotificationCenter.default.post(name: Notification.Name("AccountMenuPopoverClosed"), object: nil)
     }
+
     @objc private func toggle() {
-        if popover.isShown { popover.performClose(nil) }
-        else if let button = item.button {
-            // Resolve the compact panel size before AppKit positions the popover.
-            // Resizing after presentation can leave its arrow below the status item.
-            popoverHost.view.layoutSubtreeIfNeeded()
-            popover.contentSize = popoverHost.sizeThatFits(in: NSSize(width: 360, height: CGFloat.greatestFiniteMagnitude))
-            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-            model.refresh()
+        if menu.isVisible {
+            dismissMenu()
+            return
         }
+        let size = menuHost.sizeThatFits(in: NSSize(width: 360, height: CGFloat.greatestFiniteMagnitude))
+        positionMenu(size: size)
+        menu.makeKeyAndOrderFront(nil)
+        // The status item can finish moving after AppKit presents the panel.
+        DispatchQueue.main.async { [weak self] in self?.barMoved() }
+        outsideClickMonitor = NSEvent.addGlobalMonitorForEvents(
+            matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+        ) { [weak self] _ in self?.dismissMenu() }
+        model.refresh()
     }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         model?.busy == true ? .terminateCancel : .terminateNow

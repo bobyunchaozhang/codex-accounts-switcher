@@ -1,19 +1,21 @@
 ## 中文
 
-Codex Accounts 0.1.18（构建 19）支持 macOS 14 及以上，需安装 Codex 桌面应用。
+Codex Accounts 0.1.19（构建 20）支持 macOS 14 及以上，需安装 Codex 桌面应用。
 
-- 修复 Codex 26.1209.41427 的换号预检误报。SQLite 中缺失「无项目聊天」清单时，切换器按 Codex 的规则在内存中将其视为空列表。
-- 共享项目、聊天归属与聊天记录继续由 Codex 管理。切换器只读访问 SQLite。
-- 87 项核心测试和 2 项隔离桌面测试通过，并在 Apple Silicon 上通过了真实账号的只读预检。
-- Apple Silicon 下载 arm64 ZIP，Intel 下载 x86_64 ZIP。解压后替换「应用程序」中的旧版本。两个安装包各附 SHA-256 校验文件，采用 ad-hoc 签名，未经过 Apple 公证。
+- 新版浮窗与菜单栏保留间距，点击外部即可收起。账号、管理和添加页面统一使用 Menlo 与苹方，适配深浅色模式。
+- 账号卡片分组显示套餐、重置卡和额度。剩余百分比采用五档配色，5H 和 Weekly 倒计时纵向对齐。
+- 打开时先显示缓存，后台刷新超过 0.8 秒才显示小圆点。悬停在百分比上可查看上次更新时间。
+- 管理页用金色对勾标出当前账号，提供「重新登录」和「移除」按钮。添加账号时可在原位置查看登录状态或取消。
+- Apple Silicon 下载 arm64 ZIP，Intel 下载 x86_64 ZIP。退出旧版账号工具，解压并替换「应用程序」中的旧版。各附 SHA-256 校验文件，采用 ad-hoc 签名，未经过 Apple 公证。
 
 ## English
 
-Codex Accounts 0.1.18 (build 19) requires macOS 14 or later and the Codex desktop app.
+Codex Accounts 0.1.19 (build 20) requires macOS 14 or later and the Codex desktop app.
 
-- Fixes a false switch-preflight error with Codex 26.1209.41427. When SQLite omits the projectless chat list, the switcher follows Codex and treats it as empty in memory.
-- Codex continues to manage shared projects, chat assignments, and chat history. The switcher accesses SQLite in read-only mode.
-- All 87 core tests and 2 isolated desktop tests passed, along with a read-only preflight using real account state on Apple Silicon.
-- Download the arm64 ZIP for Apple Silicon or the x86_64 ZIP for Intel. Extract it and replace the old app in Applications. Each package includes a SHA-256 checksum and uses ad-hoc signing without Apple notarization.
+- The panel opens below the menu bar and dismisses on outside clicks. Account, management and sign-in views share Menlo and PingFang typography in light and dark modes.
+- Account cards group plan and reset credits together. Remaining quota uses five color bands with aligned 5H and Weekly countdowns.
+- Cached usage appears immediately. A small dot appears for refreshes longer than 0.8 seconds. Hover over a percentage to see when it was last updated.
+- A gold check identifies the current account in management. Sign-in progress and cancellation appear in place of the sign-in button.
+- Download arm64 for Apple Silicon or x86_64 for Intel. Quit the old switcher, extract the ZIP and replace the app in Applications. Each package includes a SHA-256 checksum and uses ad-hoc signing without Apple notarization.
 
-[Icon attribution and license](https://github.com/bobyunchaozhang/codex-accounts-switcher/blob/v0.1.18/THIRD_PARTY_NOTICES.md)
+[Icon attribution and license](https://github.com/bobyunchaozhang/codex-accounts-switcher/blob/v0.1.19/THIRD_PARTY_NOTICES.md)

@@ -56,7 +56,7 @@ struct AccountRow: Identifiable {
             transaction = try AuthTransaction(active: activeURL, folder: root.appendingPathComponent("transaction"))
             rows = try s.profiles.map { p in
                 let cached = s.cached(p)
-                return AccountRow(profile: p, usage: cached?.usage, updated: cached?.date, error: cached == nil ? nil : "上次数据 · 待更新")
+                return AccountRow(profile: p, usage: cached?.usage, updated: cached?.date)
             }
             message = try transaction?.inspectRecovery()
             // Previous process cannot still own these sessions once the app lock is held; preserve any
@@ -107,12 +107,12 @@ struct AccountRow: Identifiable {
             let window = plan == "plus" ? 300 : 10080
             let resetDelay = plan == "plus" ? 3 * 3600 + 12 * 60 : 2 * 86400 + 3 * 3600 + 12 * 60
             let primary: [String: Any] = ["usedPercent": used, "windowDurationMins": window, "resetsAt": now + resetDelay]
-            let credits: [[String: Any]] = [
+            let credits: [[String: Any]] = plan == "plus" ? [] : [
                 ["id": "demo1", "status": "available", "resetType": "codexRateLimits", "expiresAt": now + 23 * 86400 + 5 * 3600 + 30 * 60],
                 ["id": "demo2", "status": "available", "resetType": "codexRateLimits", "expiresAt": now + 25 * 86400]
             ]
             let sample: [String: Any] = ["accountId": email, "rateLimits": ["primary": primary],
-                "rateLimitResetCredits": ["availableCount": 2, "credits": credits]]
+                "rateLimitResetCredits": ["availableCount": credits.count, "credits": credits]]
             let data = try! JSONSerialization.data(withJSONObject: sample)
             rows.append(AccountRow(profile: Profile(identity: c.identity), usage: try! JSONDecoder().decode(Usage.self, from: data), updated: Date()))
         }

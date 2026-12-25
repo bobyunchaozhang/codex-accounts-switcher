@@ -149,11 +149,13 @@ public enum DateText {
         guard seconds.isFinite else { return "待确认" }
         let delta = seconds - now.timeIntervalSince1970
         guard delta > 0 else { return elapsed }
-        guard delta >= 60 else { return "不足1分钟" }
+        guard delta >= 60 else { return "<1m" }
         guard delta < Double(Int.max) else { return "待确认" }
         let minutes = Int(delta / 60)
         let days = minutes / 1440, hours = minutes % 1440 / 60, mins = minutes % 60
-        return (days > 0 ? "\(days)天" : "") + (hours > 0 || days > 0 ? "\(hours)小时" : "") + "\(mins)分"
+        if days > 0 { return String(format: "%ldd %02ldh %02ldm", days, hours, mins) }
+        if hours > 0 { return String(format: "%ldh %02ldm", hours, mins) }
+        return "\(mins)m"
     }
     public static func absolute(_ seconds: Double) -> String {
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd HH:mm zzz"

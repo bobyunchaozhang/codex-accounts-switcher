@@ -4,16 +4,30 @@
 
 一个简洁的 macOS 原生菜单栏工具：手动切换 Codex 账号，查看额度与重置卡，沿用本机项目和聊天记录。
 
-![Codex Accounts — mock data](docs/screenshots/accounts.png)
+<p>
+  <img src="docs/screenshots/accounts.png" width="350" alt="深色模式">
+  <img src="docs/screenshots/accounts-light.png" width="350" alt="浅色模式">
+</p>
+
+<details>
+<summary>更多界面截图（模拟数据）</summary>
+<p>
+  <img src="docs/screenshots/manage.png" width="350" alt="管理账号">
+  <img src="docs/screenshots/add.png" width="350" alt="添加账号">
+</p>
+<p>
+  <img src="docs/screenshots/settings.png" width="350" alt="设置菜单">
+</p>
+</details>
 
 ## 下载
 
-当前版本：**0.1.18（构建 19）**，要求 **macOS 14 或更新版本**，并安装 Codex 桌面应用。
+当前版本：**0.1.19（构建 20）**，要求 **macOS 14 或更新版本**，并安装 Codex 桌面应用。
 
 | Mac 类型 | 下载 |
 | --- | --- |
-| Apple Silicon（M1、M2、M3、M4 等 M 系列芯片） | [下载 arm64 版](https://github.com/bobyunchaozhang/codex-accounts-switcher/releases/latest/download/Codex-Accounts-0.1.18-arm64.zip) |
-| Intel | [下载 x86_64 版](https://github.com/bobyunchaozhang/codex-accounts-switcher/releases/latest/download/Codex-Accounts-0.1.18-x86_64.zip) |
+| Apple Silicon（M1、M2、M3、M4 等 M 系列芯片） | [下载 arm64 版](https://github.com/bobyunchaozhang/codex-accounts-switcher/releases/latest/download/Codex-Accounts-0.1.19-arm64.zip) |
+| Intel | [下载 x86_64 版](https://github.com/bobyunchaozhang/codex-accounts-switcher/releases/latest/download/Codex-Accounts-0.1.19-x86_64.zip) |
 
 也可以在 [Releases](https://github.com/bobyunchaozhang/codex-accounts-switcher/releases) 查看版本说明与 SHA-256 校验文件。在苹果菜单 →「关于本机」查看芯片类型。
 
@@ -30,8 +44,9 @@
 
 ## 功能
 
-- 每个账号一行，背景色和填充表示剩余额度；优先展示 5 小时窗口，否则展示周窗口。
-- 额度重置、最近重置卡到期显示剩余天／小时／分钟；运行期间每 5 分钟、打开面板和切换后刷新，失败保留缓存。
+- 账号卡片依次显示邮箱、套餐与重置卡、剩余额度与重置倒计时。优先显示 5 小时窗口，其次显示周窗口。
+- 余量按 20%、40%、60%、80% 分为五档，百分比和背景填充同步变色。悬停在百分比上可查看上次更新时间。
+- 打开面板、切换账号后及运行期间每 5 分钟静默刷新。刷新失败时保留缓存。倒计时中的 d、h、m 分别表示天、小时、分钟。
 - 显示订阅类型、重置卡数量；手动切换和隔离添加账号。
 - 共用本地项目、聊天、配置与 Skill 文件；MCP 的账号授权仍由相应服务决定。
 - 切换前确认客户端退出，原子替换认证，必要状态写入前备份；网络或启动异常保留明确结果。
@@ -45,7 +60,7 @@
 | Codex 26.1120.50957 | Apple Silicon 上手动换号通过。本机只读预检确认 SQLite 桌面身份与当前认证一致。 |
 | Codex 26.1106.51428 | 安装包迁移代码核查、真实本地状态只读预演；适配公共项目／聊天清单与新版身份字段 |
 | Codex 26.1209.41427 | Apple Silicon 上使用真实本地状态通过换号只读预检，覆盖 SQLite 中缺失「无项目聊天」清单的情况。 |
-| 本工具 0.1.18 | 87 项核心测试（含 SQLite 迁移及空清单回归）、2 项隔离桌面生命周期测试通过 |
+| 本工具 0.1.19 | 87 项核心测试（含 SQLite 迁移及空清单回归）、2 项隔离桌面生命周期测试通过 |
 | Codex 26.1103.41825 | 早期 Apple Silicon 本机项目显示、跨账号原聊天续聊及项目新增／改名／删除的有限样本通过；后续版本发生过退出及结构兼容缺陷，不能视为长期保证 |
 | Apple Silicon | M4 Pro 开发机完成构建、运行及上述本机检查 |
 | Intel | 提供原生 x86_64 包，发布流水线在 Intel runner 构建、测试并检查模拟界面初始化／布局与资源；云端虚拟机缺少可用 Metal 设备，未做 Intel 图形渲染验收；尚未在实体 Intel Mac 上验收真实 Codex 切换 |

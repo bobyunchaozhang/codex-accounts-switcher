@@ -4,16 +4,30 @@
 
 A compact native macOS menu bar app for manually switching Codex accounts, checking usage and reset credits, and continuing with local projects and chat history.
 
-![Codex Accounts — mock data](docs/screenshots/accounts.png)
+<p>
+  <img src="docs/screenshots/accounts.png" width="350" alt="Dark mode">
+  <img src="docs/screenshots/accounts-light.png" width="350" alt="Light mode">
+</p>
+
+<details>
+<summary>More screenshots with sample accounts</summary>
+<p>
+  <img src="docs/screenshots/manage.png" width="350" alt="Manage accounts">
+  <img src="docs/screenshots/add.png" width="350" alt="Add account">
+</p>
+<p>
+  <img src="docs/screenshots/settings.png" width="350" alt="Settings menu">
+</p>
+</details>
 
 ## Download
 
-Current version: **0.1.18 (build 19)**. Requires **macOS 14 or later** and the Codex desktop app.
+Current version: **0.1.19 (build 20)**. Requires **macOS 14 or later** and the Codex desktop app.
 
 | Mac | Download |
 | --- | --- |
-| Apple Silicon (M1, M2, M3, M4 and other M-series chips) | [Download arm64](https://github.com/bobyunchaozhang/codex-accounts-switcher/releases/latest/download/Codex-Accounts-0.1.18-arm64.zip) |
-| Intel | [Download x86_64](https://github.com/bobyunchaozhang/codex-accounts-switcher/releases/latest/download/Codex-Accounts-0.1.18-x86_64.zip) |
+| Apple Silicon (M1, M2, M3, M4 and other M-series chips) | [Download arm64](https://github.com/bobyunchaozhang/codex-accounts-switcher/releases/latest/download/Codex-Accounts-0.1.19-arm64.zip) |
+| Intel | [Download x86_64](https://github.com/bobyunchaozhang/codex-accounts-switcher/releases/latest/download/Codex-Accounts-0.1.19-x86_64.zip) |
 
 See [Releases](https://github.com/bobyunchaozhang/codex-accounts-switcher/releases) for notes and SHA-256 checksums. Check your chip under Apple menu → About This Mac.
 
@@ -30,8 +44,9 @@ Settings also provides re-login and removal. Removal deletes only the tool's sav
 
 ## Features
 
-- One row per account, with background color and fill indicating remaining usage; the 5-hour window takes priority when available, otherwise the weekly window is shown.
-- Remaining days/hours/minutes until usage reset or the nearest reset-credit expiry. Refreshes every five minutes while running, when opening the panel, and after switching; failures retain cached values.
+- Each card groups the email, plan and reset credits, then remaining quota and its reset countdown. The 5-hour window takes priority over the weekly window.
+- The percentage and background fill change color at 20%, 40%, 60% and 80%. Hover over the percentage to see the last update time.
+- Usage refreshes quietly when the panel opens, after switching and every five minutes. Failed refreshes retain cached values. Countdowns use d, h and m for days, hours and minutes.
 - Subscription labels, reset-credit counts, manual switching, and isolated account login.
 - Shared local projects, chats, configuration and Skill files. MCP authorization remains subject to each service.
 - Exit verification, atomic credential replacement, and backups before necessary state writes.
@@ -45,7 +60,7 @@ Settings also provides re-login and removal. Removal deletes only the tool's sav
 | Codex 26.1120.50957 | Manual account switching passed on Apple Silicon. A read-only check confirmed the SQLite desktop identity matched the active credential. |
 | Codex 26.1106.51428 | Inspected bundled migration code and performed a read-only dry run against real local state; supports its public project/chat catalogs and new identity field |
 | Codex 26.1209.41427 | Read-only switch preflight passed with real local state on Apple Silicon, including a missing projectless-chat list in SQLite. |
-| Switcher 0.1.18 | 87 core tests, including SQLite migration and missing-list regressions, and 2 isolated desktop lifecycle tests passed |
+| Switcher 0.1.19 | 87 core tests, including SQLite migration and missing-list regressions, and 2 isolated desktop lifecycle tests passed |
 | Codex 26.1103.41825 | Earlier limited Apple Silicon tests covered project visibility, continuing existing chats across accounts, and project creation/renaming/deletion. Later versions exposed exit and storage compatibility issues; those tests are not a permanent compatibility guarantee |
 | Apple Silicon | Build, execution and local checks on an M4 Pro development Mac |
 | Intel | Native x86_64 download; release CI builds, tests and checks mock UI initialization, layout and resources on an Intel runner. Intel hosted VMs lack a usable Metal device, so GPU rendering is not accepted there. Real Codex switching has not been accepted on a physical Intel Mac |
