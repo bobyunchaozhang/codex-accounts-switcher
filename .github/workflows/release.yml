@@ -3,7 +3,13 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    # Tag pushes always run. THIRD_PARTY_NOTICES.md ships inside the app.
+    paths-ignore: &docs
+      - 'docs/**'
+      - '**/README*.md'
+      - 'RELEASE_NOTES.md'
   pull_request:
+    paths-ignore: *docs
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,7 +48,11 @@ jobs:
               for line in (errors or lines[-15:])[-18:]:
                   print('::error::' + line.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
           PYTHON
+      - name: Build app
+        if: github.ref_type != 'tag' && github.event_name != 'workflow_dispatch'
+        run: zsh app/scripts/build-app.sh '${{ matrix.arch }}'
       - name: Build and package
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         run: |
           set -o pipefail
           zsh app/scripts/package-release.sh '${{ matrix.arch }}' 2>&1 | tee "$RUNNER_TEMP/package.log"
@@ -78,6 +88,7 @@ jobs:
                   print('::error::' + line.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
           PYTHON
       - uses: actions/upload-artifact@v4
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         with:
           name: mac-${{ matrix.arch }}
           path: release-assets/*
