@@ -5,18 +5,18 @@
 A compact native macOS menu bar app for manually switching Codex accounts, checking usage and reset credits, and continuing with local projects and chat history.
 
 <p>
-  <img src="docs/screenshots/accounts-dark.png" width="350" alt="Dark mode">
-  <img src="docs/screenshots/accounts-light.png" width="350" alt="Light mode">
+  <img src="https://cdn.jsdelivr.net/gh/bobyunchaozhang/codex-accounts-switcher@14bbc3796fc6faf744cf2c97be72dd351a20cd15/docs/screenshots/accounts-dark.png" width="350" alt="Dark mode">
+  <img src="https://cdn.jsdelivr.net/gh/bobyunchaozhang/codex-accounts-switcher@14bbc3796fc6faf744cf2c97be72dd351a20cd15/docs/screenshots/accounts-light.png" width="350" alt="Light mode">
 </p>
 
 <details>
 <summary>More screenshots with sample accounts</summary>
 <p>
-  <img src="docs/screenshots/manage.png" width="350" alt="Manage accounts">
-  <img src="docs/screenshots/add.png" width="350" alt="Add account">
+  <img src="https://cdn.jsdelivr.net/gh/bobyunchaozhang/codex-accounts-switcher@14bbc3796fc6faf744cf2c97be72dd351a20cd15/docs/screenshots/manage.png" width="350" alt="Manage accounts">
+  <img src="https://cdn.jsdelivr.net/gh/bobyunchaozhang/codex-accounts-switcher@14bbc3796fc6faf744cf2c97be72dd351a20cd15/docs/screenshots/add.png" width="350" alt="Add account">
 </p>
 <p>
-  <img src="docs/screenshots/settings.png" width="350" alt="Settings menu">
+  <img src="https://cdn.jsdelivr.net/gh/bobyunchaozhang/codex-accounts-switcher@14bbc3796fc6faf744cf2c97be72dd351a20cd15/docs/screenshots/settings.png" width="350" alt="Settings menu">
 </p>
 </details>
 

@@ -5,18 +5,18 @@
 一个简洁的 macOS 原生菜单栏工具：手动切换 Codex 账号，查看额度与重置卡，沿用本机项目和聊天记录。
 
 <p>
-  <img src="docs/screenshots/accounts-dark.png" width="350" alt="深色模式">
-  <img src="docs/screenshots/accounts-light.png" width="350" alt="浅色模式">
+  <img src="https://cdn.jsdelivr.net/gh/bobyunchaozhang/codex-accounts-switcher@14bbc3796fc6faf744cf2c97be72dd351a20cd15/docs/screenshots/accounts-dark.png" width="350" alt="深色模式">
+  <img src="https://cdn.jsdelivr.net/gh/bobyunchaozhang/codex-accounts-switcher@14bbc3796fc6faf744cf2c97be72dd351a20cd15/docs/screenshots/accounts-light.png" width="350" alt="浅色模式">
 </p>
 
 <details>
 <summary>更多界面截图（模拟数据）</summary>
 <p>
-  <img src="docs/screenshots/manage.png" width="350" alt="管理账号">
-  <img src="docs/screenshots/add.png" width="350" alt="添加账号">
+  <img src="https://cdn.jsdelivr.net/gh/bobyunchaozhang/codex-accounts-switcher@14bbc3796fc6faf744cf2c97be72dd351a20cd15/docs/screenshots/manage.png" width="350" alt="管理账号">
+  <img src="https://cdn.jsdelivr.net/gh/bobyunchaozhang/codex-accounts-switcher@14bbc3796fc6faf744cf2c97be72dd351a20cd15/docs/screenshots/add.png" width="350" alt="添加账号">
 </p>
 <p>
-  <img src="docs/screenshots/settings.png" width="350" alt="设置菜单">
+  <img src="https://cdn.jsdelivr.net/gh/bobyunchaozhang/codex-accounts-switcher@14bbc3796fc6faf744cf2c97be72dd351a20cd15/docs/screenshots/settings.png" width="350" alt="设置菜单">
 </p>
 </details>
 
