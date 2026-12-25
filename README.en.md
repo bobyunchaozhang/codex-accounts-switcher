@@ -5,7 +5,7 @@
 A compact native macOS menu bar app for manually switching Codex accounts, checking usage and reset credits, and continuing with local projects and chat history.
 
 <p>
-  <img src="docs/screenshots/accounts.png" width="350" alt="Dark mode">
+  <img src="docs/screenshots/accounts-dark.png" width="350" alt="Dark mode">
   <img src="docs/screenshots/accounts-light.png" width="350" alt="Light mode">
 </p>
 

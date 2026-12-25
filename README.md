@@ -5,7 +5,7 @@
 一个简洁的 macOS 原生菜单栏工具：手动切换 Codex 账号，查看额度与重置卡，沿用本机项目和聊天记录。
 
 <p>
-  <img src="docs/screenshots/accounts.png" width="350" alt="深色模式">
+  <img src="docs/screenshots/accounts-dark.png" width="350" alt="深色模式">
   <img src="docs/screenshots/accounts-light.png" width="350" alt="浅色模式">
 </p>
 
